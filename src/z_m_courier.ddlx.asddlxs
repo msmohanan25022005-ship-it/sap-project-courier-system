@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { 
+    typeName: 'Parcel', 
+    typeNamePlural: 'Parcels', 
+    title: { type: #STANDARD, label: 'Parcel Tracking', value: 'ParcelId' } 
+  }
+}
+annotate view Z_C_Courier with 
+{
+  @UI.facet: [
+    { id: 'idIdentification', 
+      type: #IDENTIFICATION_REFERENCE, 
+      label: 'General Information', 
+      position: 10 }
+  ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'Parcel ID' } ],
+         identification: [ { position: 10, label: 'Parcel ID' } ],
+         selectionField: [ { position: 10 } ] }
+  ParcelId;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Item Name' } ],
+         identification: [ { position: 20, label: 'Item Name' } ] }
+  ItemName;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Sender' } ],
+         identification: [ { position: 30, label: 'Sender' } ],
+         selectionField: [ { position: 30 } ] }
+  Sender;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Receiver' } ],
+         identification: [ { position: 40, label: 'Receiver' } ] }
+  Receiver;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Status' } ],
+         identification: [ { position: 50, label: 'Status' } ],
+         selectionField: [ { position: 50 } ] }
+  Status;
+}

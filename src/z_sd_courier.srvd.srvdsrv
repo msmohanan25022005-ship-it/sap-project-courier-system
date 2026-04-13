@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Courier'
+define service Z_SD_COURIER {
+  expose Z_C_Courier as Courier;
+}

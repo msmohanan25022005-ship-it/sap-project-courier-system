@@ -1,0 +1,31 @@
+unmanaged implementation in class zbp_i_courier unique;
+strict ( 2 );
+
+define behavior for Z_I_COURIER alias Courier
+lock master
+authorization master ( instance )
+etag master LocalLastUpdatedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) CreatedAt, CreatedBy, LastUpdatedAt, LastUpdatedBy, LocalLastUpdatedAt;
+  field ( mandatory ) ParcelId, Sender, Receiver;
+
+  // Mapping is still useful here to map your CDS view fields
+  // to the ABAP structure fields when writing your custom logic.
+  mapping for zcourier_t
+  {
+    ParcelId           = parcel_id;
+    ItemName           = item_name;
+    Sender             = sender;
+    Receiver           = receiver;
+    Status             = status;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastUpdatedBy      = last_updated_by;
+    LastUpdatedAt      = last_updated_at;
+    LocalLastUpdatedAt = local_last_updated_at;
+  }
+}

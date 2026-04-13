@@ -1,0 +1,35 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Courier Tracking',
+                typeNamePlural: 'Couriers',
+                title: { type: #STANDARD, value: 'ParcelId' } } } // <--- Change TrackingId to ParcelId
+annotate view Z_C_COURIER with
+{
+  @UI.facet: [ { id: 'Courier',
+                 purpose: #STANDARD,
+                 type: #IDENTIFICATION_REFERENCE,
+                 label: 'Courier Details',
+                 position: 10 } ]
+
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  trackingid;
+
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  sendername;
+
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  receivername;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  destinationcity;
+
+@UI: { lineItem:       [ { position: 50, criticality: 'Status' } ],
+         identification: [ { position: 50 } ],
+         selectionField: [ { position: 50 } ] }
+  Status;
+}
